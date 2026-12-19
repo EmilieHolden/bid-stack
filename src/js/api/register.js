@@ -1,13 +1,11 @@
-import { request } from "./index.js"
-
-const API_URL = "https://v2.api.noroff.dev/auth/register"
+import { request, getHeaders, AUTH_URL } from "./index.js"
 
 export const registerUser = (userData) =>
   request(
-    API_URL,
+    `${AUTH_URL}/register`,
     {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: getHeaders({ auth: false }),
       body: JSON.stringify(userData),
     },
     "Registration failed",

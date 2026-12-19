@@ -1,14 +1,21 @@
 const apiKey = "c00ac5a1-90e9-45ce-bb96-eeea8ffd9753"
-export const BASE_URL = "https://v2.api.noroff.dev/auction"
+export const API_BASE = "https://v2.api.noroff.dev"
 
-export const getHeaders = () => {
-  const accessToken = localStorage.getItem("token")
+export const BASE_URL = `${API_BASE}/auction`
+export const AUTH_URL = `${API_BASE}/auth`
 
+export const getHeaders = ({ auth = true } = {}) => {
   const headers = {
-    "X-Noroff-API-Key": apiKey,
     "Content-Type": "application/json",
   }
 
+  if (!auth) {
+    return headers
+  }
+
+  headers["X-Noroff-API-Key"] = apiKey
+
+  const accessToken = localStorage.getItem("token")
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`
   }

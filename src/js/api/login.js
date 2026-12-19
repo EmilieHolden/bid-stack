@@ -1,13 +1,11 @@
-import { getHeaders, request } from "./index.js"
-
-const API_URL = "https://v2.api.noroff.dev/auth/login"
+import { getHeaders, request, AUTH_URL } from "./index.js"
 
 export const loginUser = (userData) =>
   request(
-    API_URL,
+    `${AUTH_URL}/login`,
     {
       method: "POST",
-      headers: getHeaders(),
+      headers: getHeaders({ auth: false }),
       body: JSON.stringify(userData),
     },
     "Login failed",
