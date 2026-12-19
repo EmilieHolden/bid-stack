@@ -15,5 +15,5 @@ export const imageUrlInput = (value = "") => {
           <i class="fa-regular fa-trash"></i>
         </button>
       </div>
-    `;
-};
+    `
+}

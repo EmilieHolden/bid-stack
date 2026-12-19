@@ -1,9 +1,9 @@
-import { logout } from "../utils/logout.js";
+import { logout } from "../utils/logout.js"
 
 export const setupLogoutHandler = () => {
-    const logoutButtons = document.querySelectorAll(".logout-btn");
+  const logoutButtons = document.querySelectorAll(".logout-btn")
 
-    logoutButtons.forEach((button) => {
-        button.addEventListener("click", logout);
-    });
+  logoutButtons.forEach((button) => {
+    button.addEventListener("click", logout)
+  })
 }

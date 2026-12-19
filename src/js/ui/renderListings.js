@@ -1,5 +1,5 @@
 export const renderListings = (listings) => {
-  const container = document.getElementById("listings-container");
+  const container = document.getElementById("listings-container")
 
   if (!container) return
 
@@ -11,11 +11,10 @@ export const renderListings = (listings) => {
   }
 
   listings.forEach((listing) => {
-
     const highestBid =
       listing.bids?.length > 0
         ? Math.max(...listing.bids.map((bid) => bid.amount))
-        : 0;
+        : 0
 
     container.innerHTML += `
         <div class="listing-card mb-2">
@@ -44,15 +43,15 @@ export const renderListings = (listings) => {
               </p>
               <p class="text-light-grey text-xs">
               Ends: ${new Date(listing.endsAt).toLocaleString([], {
-      dateStyle: "short",
-      timeStyle: "short",
-    })}
+                dateStyle: "short",
+                timeStyle: "short",
+              })}
              </p>
             </div>
   
             <a href="/listing?id=${listing.id}" class="btn text-center w-full" data-link>View product</a>
           </div>
         </div>
-      `;
-  });
+      `
+  })
 }

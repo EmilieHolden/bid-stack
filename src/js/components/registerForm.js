@@ -42,5 +42,5 @@ export const registerForm = () => {
           <button type="submit" class="btn-secondary">Create account</button>
         </form>
       </div>
-    `;
+    `
 }

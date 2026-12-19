@@ -26,5 +26,5 @@ export const listingsView = () => {
 </div>
         <div id="listings-container" class="flex flex-col gap-2"></div>
       </main>
-    `;
+    `
 }

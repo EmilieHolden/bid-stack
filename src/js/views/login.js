@@ -1,4 +1,4 @@
-import { authToggle, loginForm, registerForm } from "../components/index.js";
+import { authToggle, loginForm, registerForm } from "../components/index.js"
 
 export const loginView = () => {
   return `
@@ -9,5 +9,5 @@ export const loginView = () => {
         ${loginForm()}
       </section>
     </main>
-  `;
+  `
 }

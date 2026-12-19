@@ -1,4 +1,4 @@
-import { imageUrlInput } from "./imageUrlInput.js";
+import { imageUrlInput } from "./imageUrlInput.js"
 
 export const editListingDialog = () => {
   return `
@@ -50,40 +50,40 @@ export const editListingDialog = () => {
         </div>
       </form>
     </dialog>
-  `;
-};
+  `
+}
 
 export const setupEditListingImages = () => {
-  const addButton = document.getElementById("add-edit-image-field");
-  const imagesContainer = document.getElementById("edit-listing-images");
+  const addButton = document.getElementById("add-edit-image-field")
+  const imagesContainer = document.getElementById("edit-listing-images")
 
-  if (!addButton || !imagesContainer) return;
+  if (!addButton || !imagesContainer) return
 
   const updateAddButton = () => {
-    addButton.disabled = imagesContainer.children.length >= 8;
-  };
+    addButton.disabled = imagesContainer.children.length >= 8
+  }
 
   imagesContainer.addEventListener("click", (event) => {
-    const removeButton = event.target.closest(".remove-image-input-btn");
+    const removeButton = event.target.closest(".remove-image-input-btn")
 
-    if (!removeButton) return;
+    if (!removeButton) return
 
-    removeButton.closest(".image-url-input").remove();
+    removeButton.closest(".image-url-input").remove()
 
     if (imagesContainer.children.length === 0) {
-      imagesContainer.insertAdjacentHTML("beforeend", imageUrlInput());
+      imagesContainer.insertAdjacentHTML("beforeend", imageUrlInput())
     }
 
-    updateAddButton();
-  });
+    updateAddButton()
+  })
 
   addButton.addEventListener("click", () => {
-    if (imagesContainer.children.length >= 8) return;
+    if (imagesContainer.children.length >= 8) return
 
-    imagesContainer.insertAdjacentHTML("beforeend", imageUrlInput());
+    imagesContainer.insertAdjacentHTML("beforeend", imageUrlInput())
 
-    updateAddButton();
-  });
+    updateAddButton()
+  })
 
-  updateAddButton();
+  updateAddButton()
 }

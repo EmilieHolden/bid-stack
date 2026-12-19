@@ -1,5 +1,5 @@
 export const renderProfile = (profile, bids, isOwnProfile) => {
-  const container = document.getElementById("profile-container");
+  const container = document.getElementById("profile-container")
 
   if (!container) return
 
@@ -12,8 +12,8 @@ export const renderProfile = (profile, bids, isOwnProfile) => {
   const listingsHtml =
     profile.listings?.length > 0
       ? profile.listings
-        .map(
-          (listing) => `
+          .map(
+            (listing) => `
                 <article class="listing-card profile-listing" data-id="${listing.id}">
                 <div class="w-full">
             <img class="h-45 w-full rounded-xl object-cover" 
@@ -31,29 +31,31 @@ export const renderProfile = (profile, bids, isOwnProfile) => {
                   </p></div>
          
                   <div>
-                  ${isOwnProfile
-              ? `<button class="edit-listing-btn btn-secondary text-xs" data-id="${listing.id}">Edit listing
+                  ${
+                    isOwnProfile
+                      ? `<button class="edit-listing-btn btn-secondary text-xs" data-id="${listing.id}">Edit listing
                                   </button>`
-              : '<a href="/listing?id=${listing.id}" class="btn w-max" data-link>View product</a>'
-            }
+                      : '<a href="/listing?id=${listing.id}" class="btn w-max" data-link>View product</a>'
+                  }
                   </div></div> 
                   
                 </article>
-              `
-        )
-        .join("")
+              `,
+          )
+          .join("")
       : `<p class="text-light-grey">
-        ${isOwnProfile
-        ? "Create your first listing to start selling."
-        : "This user has not created any listings yet."
-      }
+        ${
+          isOwnProfile
+            ? "Create your first listing to start selling."
+            : "This user has not created any listings yet."
+        }
       </p>`
 
   const activeBidsHtml =
     bids?.length > 0
       ? bids
-        .map(
-          (bid) => `
+          .map(
+            (bid) => `
                 <article class="listing-card flex flex-col gap-2 p-2">
                 <div></div>
                   <h2 class="font-heading text-white break-words">
@@ -61,26 +63,23 @@ export const renderProfile = (profile, bids, isOwnProfile) => {
                   </h2>
   
                   <p class="text-light-grey text-sm">
-                   ${isOwnProfile
-              ? "Your bid: $"
-              : "Active bid: $"
-            }
+                   ${isOwnProfile ? "Your bid: $" : "Active bid: $"}
                     ${bid.amount}
                   </p>
                   <div class="flex">
                   <a href="/listing?id=${bid.listing?.id}" class="btn" data-link">View listing</a>
                   </div>  
                 </article>
-              `
-        )
-        .join("")
+              `,
+          )
+          .join("")
       : `<p class="text-light-grey">
-        ${isOwnProfile
-        ? "You don't have any active bids right now."
-        : "This user doesn't have any active bids right now."
-      }
+        ${
+          isOwnProfile
+            ? "You don't have any active bids right now."
+            : "This user doesn't have any active bids right now."
+        }
       </p>`
-
 
   container.innerHTML = `
       <section class="relative mb-16">
@@ -106,19 +105,22 @@ export const renderProfile = (profile, bids, isOwnProfile) => {
           ${profile.name}
         </h2>
     
-        ${isOwnProfile
-      ? `<p class="text-light-grey text-sm">
+        ${
+          isOwnProfile
+            ? `<p class="text-light-grey text-sm">
                 Credits: ${profile.credits}
               </p>`
-      : ""
-    }
+            : ""
+        }
     <p>${profile.bio}</p></div>
         
-    ${isOwnProfile
-      ? `<button class="open-edit-profile btn-secondary w-max">
+    ${
+      isOwnProfile
+        ? `<button class="open-edit-profile btn-secondary w-max">
                    Edit profile
                 </button>`
-      : ""}
+        : ""
+    }
       </section>
     
       <section>

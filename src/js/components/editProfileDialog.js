@@ -29,5 +29,5 @@ export const editProfileDialog = () => {
           </button>
         </form>
       </dialog>
-    `;
-};
+    `
+}

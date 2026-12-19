@@ -19,5 +19,5 @@ export const loginForm = () => {
           <button type="submit" class="btn-secondary">Login</button>
         </form>
       </div>
-    `;
+    `
 }

@@ -1,15 +1,15 @@
-import { bidCard } from "../components/index.js";
+import { bidCard } from "../components/index.js"
 
 export const renderListing = (listing) => {
-  const container = document.getElementById("listing-container");
+  const container = document.getElementById("listing-container")
 
-  if (!container) return;
+  if (!container) return
 
-  const token = localStorage.getItem("token");
+  const token = localStorage.getItem("token")
 
   const media = listing.media?.length
     ? listing.media
-    : [{ url: "https://placehold.net/600x600.png", alt: listing.title }];
+    : [{ url: "https://placehold.net/600x600.png", alt: listing.title }]
 
   const thumbnails = media
     .map(
@@ -22,26 +22,26 @@ export const renderListing = (listing) => {
           hover:opacity-100
           ${index === 0 ? "opacity-100" : ""}"
         />
-      `
+      `,
     )
-    .join("");
+    .join("")
 
   const highestBid =
     listing.bids?.length > 0
       ? Math.max(...listing.bids.map((bid) => bid.amount))
-      : 0;
+      : 0
 
   const bidsHtml =
     listing.bids?.length > 0
       ? listing.bids
-        .sort((a, b) => b.amount - a.amount)
-        .map((bid) => bidCard(bid))
-        .join("")
+          .sort((a, b) => b.amount - a.amount)
+          .map((bid) => bidCard(bid))
+          .join("")
       : `
           <p class="text-light-grey">
             No bids yet.
           </p>
-        `;
+        `
 
   container.innerHTML = `
     <a href="/listings" class="mb-4 block text-sm text-purple-300 hover:underline" data-link>
@@ -60,14 +60,15 @@ export const renderListing = (listing) => {
           class="main-listing-image max-h-[520px] w-full rounded-xl object-cover"
         />
 
-        ${media.length > 1
-      ? `
+        ${
+          media.length > 1
+            ? `
               <div class="flex gap-2">
                 ${thumbnails}
               </div>
             `
-      : ""
-    }
+            : ""
+        }
       </div>
 
       <div class="grid gap-8 md:grid-cols-2">
@@ -86,9 +87,9 @@ export const renderListing = (listing) => {
 
           <p class="text-light-grey mb-6 text-sm">
             Ends: ${new Date(listing.endsAt).toLocaleString([], {
-      dateStyle: "short",
-      timeStyle: "short",
-    })}
+              dateStyle: "short",
+              timeStyle: "short",
+            })}
           </p>
         </div>
         <div>
@@ -99,8 +100,9 @@ export const renderListing = (listing) => {
         </div>
       </div>
 
-      ${token
-      ? `
+      ${
+        token
+          ? `
             <form id="bid-form" class="mt-6 flex gap-2">
               <input
                 type="number"
@@ -115,28 +117,28 @@ export const renderListing = (listing) => {
 
             <p id="bid-message" class="text-sm text-alert-red"></p>
           `
-      : `
+          : `
             <p class="text-light-grey mt-6 text-sm">
               Log in to place a bid.
             </p>
           `
-    }
+      }
     </section>
-  `;
+  `
 
-  const thumbnailsElements = container.querySelectorAll(".listing-thumbnail");
-  const mainImage = container.querySelector(".main-listing-image");
+  const thumbnailsElements = container.querySelectorAll(".listing-thumbnail")
+  const mainImage = container.querySelector(".main-listing-image")
 
   thumbnailsElements.forEach((thumbnail) => {
     thumbnail.addEventListener("click", () => {
-      mainImage.src = thumbnail.src;
-      mainImage.alt = thumbnail.alt;
+      mainImage.src = thumbnail.src
+      mainImage.alt = thumbnail.alt
 
       thumbnailsElements.forEach((thumb) => {
-        thumb.classList.remove("opacity-100");
-      });
+        thumb.classList.remove("opacity-100")
+      })
 
-      thumbnail.classList.add("opacity-100");
-    });
-  });
-};
+      thumbnail.classList.add("opacity-100")
+    })
+  })
+}

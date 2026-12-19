@@ -1,5 +1,5 @@
-import { Router } from './router.js'
-import { routes } from './routes.js'
+import { Router } from "./router.js"
+import { routes } from "./routes.js"
 import "./components/mobile-menu.js"
 import "./api/index.js"
 import "./api/login.js"
@@ -17,7 +17,7 @@ import "./ui/bidHandler.js"
 import "./api/getProfile.js"
 import "./ui/renderProfile.js"
 
-const contentElement = document.getElementById('app')
+const contentElement = document.getElementById("app")
 const router = new Router(routes, contentElement)
 
 router.resolveRoute()
