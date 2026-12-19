@@ -1,17 +1,12 @@
-import { BASE_URL, getHeaders } from "./index.js";
+import { BASE_URL, getHeaders, request } from "./index.js"
 
-export const editListing = async (id, listingData) => {
-    const response = await fetch(`${BASE_URL}/listings/${id}`, {
-        method: "PUT",
-        headers: getHeaders(),
-        body: JSON.stringify(listingData),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-        throw new Error("Could not edit listing")
-    }
-
-    return data.data;
-};
+export const editListing = (id, listingData) =>
+  request(
+    `${BASE_URL}/listings/${id}`,
+    {
+      method: "PUT",
+      headers: getHeaders(),
+      body: JSON.stringify(listingData),
+    },
+    "Could not edit listing",
+  )
