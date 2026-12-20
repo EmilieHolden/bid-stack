@@ -63,7 +63,13 @@ npm run build
 npm run preview
 ```
 
+## Contributing
+
+This is a school project, so I'm not looking for contributions. If you have suggestions or find a bug, feel free to open an issue or a pull request.
+
 ## Contact
+
+Emilie Holden
 
 [My GitHub page](https://github.com/EmilieHolden)
 
